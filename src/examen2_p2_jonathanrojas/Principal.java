@@ -273,9 +273,25 @@ public class Principal extends javax.swing.JFrame {
             FileReader fr=new FileReader(archivo);
             BufferedReader br=new BufferedReader(fr);
             String linea;
-            }catch(Exception e){
+            do{
+                linea=br.readLine();
+                String[]datos=linea.split(",");
+                String codigo=datos[0];
+                String nombre=datos[1];
+                String area=datos[2];
+                String modalidad=datos[3];
+                double precio=Double.parseDouble(datos[4]);
+                Cursos c=new Cursos(codigo,nombre,area,modalidad,precio);
+                jTextArea1.append(linea+"\n");
                 
+            }while(linea!=null);
+            br.close();
+            }catch(Exception e){
+                JOptionPane.showMessageDialog(this,"No se pudo cargar el archivo");
             }
+            
+        }else{
+            JOptionPane.showMessageDialog(this,"No hay archivo para trabajar");
         }
     }//GEN-LAST:event_jButton1MouseClicked
 
