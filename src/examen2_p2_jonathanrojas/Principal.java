@@ -5,8 +5,10 @@
 package examen2_p2_jonathanrojas;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.util.ArrayList;
 import javax.swing.DefaultListModel;
 import javax.swing.JFileChooser;
@@ -82,6 +84,11 @@ public class Principal extends javax.swing.JFrame {
         });
 
         jButton2.setText("Guardar cursos");
+        jButton2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jButton2MouseClicked(evt);
+            }
+        });
 
         Lista_Cursos.setModel(new javax.swing.AbstractListModel<String>() {
             String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
@@ -294,6 +301,22 @@ public class Principal extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this,"No hay archivo para trabajar");
         }
     }//GEN-LAST:event_jButton1MouseClicked
+
+    private void jButton2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton2MouseClicked
+        // TODO add your handling code here:
+        JFileChooser selector=new JFileChooser();
+        int resultado=selector.showOpenDialog(this);
+        if(resultado==JFileChooser.APPROVE_OPTION){
+            File archivo=selector.getSelectedFile();
+            try{
+                FileWriter fw=new FileWriter(archivo);
+                BufferedWriter bw=new BufferedWriter(fw);
+                //bw.write(archivo);
+            }catch(Exception e){
+                
+            }
+        }
+    }//GEN-LAST:event_jButton2MouseClicked
 
     /**
      * @param args the command line arguments
